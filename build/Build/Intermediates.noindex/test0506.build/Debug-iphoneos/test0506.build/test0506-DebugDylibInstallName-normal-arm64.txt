@@ -1,0 +1,1 @@
+@rpath/test0506.debug.dylib

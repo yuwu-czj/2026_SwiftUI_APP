@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "smsMessages": {
+      ".read": true,
+      ".write": true
+    },
+    "sharedNotes": {
+      ".read": true,
+      ".write": true
+    },
+    "questions": {
+      ".read": true,
+      ".write": true
+    },
+    "users": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

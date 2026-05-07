@@ -1,0 +1,656 @@
+{
+  "source": "/Users/yuzhen0312/Desktop/Cody/test0506/test0506/ContentView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "共享科目備忘錄",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 249
+        }
+      },
+      {
+        "comment": "",
+        "key": "目前已連線",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "目前離線",
+        "location": {
+          "startingColumn": 71,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "整理、共享、互相問答",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 271
+        }
+      },
+      {
+        "comment": "",
+        "key": "每份筆記都有連結，可開放所有人或指定群組。",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 273
+        }
+      },
+      {
+        "comment": "",
+        "key": "新增科目",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 292
+        }
+      },
+      {
+        "comment": "",
+        "key": "新增",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 297
+        }
+      },
+      {
+        "comment": "",
+        "key": "Google / Apple 需先在 Firebase Console 啟用 provider，iOS 專案再加入對應 Sign-In SDK 與 capability。",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 361
+        }
+      },
+      {
+        "comment": "",
+        "key": "自訂用戶名稱",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 319
+        }
+      },
+      {
+        "comment": "",
+        "key": "密碼",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 324
+        }
+      },
+      {
+        "comment": "",
+        "key": "Firebase 登入",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 310
+        }
+      },
+      {
+        "comment": "",
+        "key": "登入",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 331
+        }
+      },
+      {
+        "comment": "",
+        "key": "註冊",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 339
+        }
+      },
+      {
+        "comment": "",
+        "key": "Google",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 349
+        }
+      },
+      {
+        "comment": "",
+        "key": "Apple",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 356
+        }
+      },
+      {
+        "comment": "",
+        "key": "已連到 Firebase Auth",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 366
+        }
+      },
+      {
+        "comment": "",
+        "key": "登出",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 370
+        }
+      },
+      {
+        "comment": "",
+        "key": "科目分類",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 409
+        }
+      },
+      {
+        "comment": "",
+        "key": "新增這科的分類",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 431
+        }
+      },
+      {
+        "comment": "",
+        "key": "新增分類",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 439
+        }
+      },
+      {
+        "comment": "",
+        "key": "標題",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 462
+        }
+      },
+      {
+        "comment": "",
+        "key": "標籤，用逗號分隔",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 471
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ / %@",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 450
+        }
+      },
+      {
+        "comment": "",
+        "key": "建立新筆記",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 459
+        }
+      },
+      {
+        "comment": "",
+        "key": "儲存備忘錄",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 478
+        }
+      },
+      {
+        "comment": "",
+        "key": "整理重點",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 486
+        }
+      },
+      {
+        "comment": "",
+        "key": "日期與時間",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 509
+        }
+      },
+      {
+        "comment": "",
+        "key": "這份筆記會出現在月曆與週曆中。",
+        "location": {
+          "startingColumn": 32,
+          "startingLine": 535
+        }
+      },
+      {
+        "comment": "",
+        "key": "開啟排程後，這份筆記會記錄日期與時間。",
+        "location": {
+          "startingColumn": 82,
+          "startingLine": 535
+        }
+      },
+      {
+        "comment": "",
+        "key": "加入行事曆",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 499
+        }
+      },
+      {
+        "comment": "",
+        "key": "排程",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 502
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ 類別顏色",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 520
+        }
+      },
+      {
+        "comment": "",
+        "key": "設為現在",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 529
+        }
+      },
+      {
+        "comment": "",
+        "key": "筆記行事曆",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 546
+        }
+      },
+      {
+        "comment": "",
+        "key": "檢視",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 549
+        }
+      },
+      {
+        "comment": "",
+        "key": "沒有排程筆記",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 632
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld 則",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 626
+        }
+      },
+      {
+        "comment": "",
+        "key": "照片會顯示縮圖，MP3 會加入音訊附件列。",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 667
+        }
+      },
+      {
+        "comment": "",
+        "key": "照片與 MP3",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 649
+        }
+      },
+      {
+        "comment": "",
+        "key": "上傳照片",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 654
+        }
+      },
+      {
+        "comment": "",
+        "key": "上傳 MP3",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 661
+        }
+      },
+      {
+        "comment": "",
+        "key": "儲存或選擇筆記後，這裡會產生專屬網址。",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 708
+        }
+      },
+      {
+        "comment": "",
+        "key": "筆記網址與共享設定",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 686
+        }
+      },
+      {
+        "comment": "",
+        "key": "共享方式",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 713
+        }
+      },
+      {
+        "comment": "",
+        "key": "複製網址",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 705
+        }
+      },
+      {
+        "comment": "",
+        "key": "目前：%@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 740
+        }
+      },
+      {
+        "comment": "",
+        "key": "送出共享",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 747
+        }
+      },
+      {
+        "comment": "",
+        "key": "還沒有問題。共享後，同學可以在這裡針對筆記留言。",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 812
+        }
+      },
+      {
+        "comment": "",
+        "key": "問題與回覆",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 759
+        }
+      },
+      {
+        "comment": "",
+        "key": "對這份筆記提問",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 763
+        }
+      },
+      {
+        "comment": "",
+        "key": "新增問題",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 771
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@：%@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 778
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@：%@",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 781
+        }
+      },
+      {
+        "comment": "",
+        "key": "輸入回覆",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 789
+        }
+      },
+      {
+        "comment": "",
+        "key": "回覆",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 791
+        }
+      },
+      {
+        "comment": "",
+        "key": "回覆",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 802
+        }
+      },
+      {
+        "comment": "",
+        "key": "iOS 不允許一般 app 在離開畫面後覆蓋顯示 UI；這裡會在 app 內常駐，切回 app 後仍保持顯示。",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 840
+        }
+      },
+      {
+        "comment": "",
+        "key": "常駐浮動生物",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 837
+        }
+      },
+      {
+        "comment": "",
+        "key": "收件對象",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 844
+        }
+      },
+      {
+        "comment": "",
+        "key": "連線簡訊",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 824
+        }
+      },
+      {
+        "comment": "",
+        "key": "生物模式",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 827
+        }
+      },
+      {
+        "comment": "",
+        "key": "ONLINE",
+        "location": {
+          "startingColumn": 36,
+          "startingLine": 832
+        }
+      },
+      {
+        "comment": "",
+        "key": "OFFLINE",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 832
+        }
+      },
+      {
+        "comment": "",
+        "key": "傳一則簡訊給大家",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 852
+        }
+      },
+      {
+        "comment": "",
+        "key": "傳送簡訊",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 860
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ → %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 869
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ · %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 893
+        }
+      },
+      {
+        "comment": "",
+        "key": "產生小圖生物",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 899
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ / %@ 筆記",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 911
+        }
+      },
+      {
+        "comment": "",
+        "key": "寫下第一則備忘錄後，就能產生網址並共享。",
+        "location": {
+          "startingColumn": 126,
+          "startingLine": 915
+        }
+      },
+      {
+        "comment": "",
+        "key": "這個分類還沒有筆記",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 915
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld 張照片 · %lld 個 MP3",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 1363
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ · %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1342
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1413
+        }
+      },
+      {
+        "comment": "",
+        "key": "+%lld 則",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 1439
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ / %@",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1473
+        }
+      },
+      {
+        "comment": "",
+        "key": "移除附件",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 1502
+        }
+      },
+      {
+        "comment": "",
+        "key": "MP3",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1524
+        }
+      },
+      {
+        "comment": "",
+        "key": "常駐生物簡訊：%@",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1572
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@，%@，心情%@",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 1616
+        }
+      },
+      {
+        "comment": "",
+        "key": "簡訊通知",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 1630
+        }
+      }
+    ]
+  },
+  "version": 1
+}

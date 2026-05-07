@@ -1,0 +1,49 @@
+{
+  "" : {
+    "diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506-primary.dia",
+    "emit-module-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506-primary-emit-module.dia",
+    "pch" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506-primary.swiftdeps"
+  },
+  "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  },
+  "/Users/yuzhen0312/Desktop/Cody/test0506/test0506/ContentView.swift" : {
+    "const-values" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/yuzhen0312/Desktop/Cody/test0506/test0506/FirebaseRealtimeClient.swift" : {
+    "const-values" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.swiftconstvalues",
+    "dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.d",
+    "diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.dia",
+    "index-unit-output-path" : "/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.o",
+    "llvm-bc" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.bc",
+    "object" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.o",
+    "swift-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient.swiftdeps",
+    "swiftmodule" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/FirebaseRealtimeClient~partial.swiftmodule"
+  },
+  "/Users/yuzhen0312/Desktop/Cody/test0506/test0506/test0506App.swift" : {
+    "const-values" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.swiftconstvalues",
+    "dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.d",
+    "diagnostics" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.dia",
+    "index-unit-output-path" : "/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.o",
+    "llvm-bc" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.bc",
+    "object" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.o",
+    "swift-dependencies" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App.swiftdeps",
+    "swiftmodule" : "/Users/yuzhen0312/Desktop/Cody/test0506/build/Build/Intermediates.noindex/test0506.build/Debug-iphoneos/test0506.build/Objects-normal/arm64/test0506App~partial.swiftmodule"
+  }
+}
