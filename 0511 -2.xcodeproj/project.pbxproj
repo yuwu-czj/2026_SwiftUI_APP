@@ -21,7 +21,7 @@
 		D1CA66062FB60302003E1C83 /* Exceptions for "0511 -2" folder in "0511 -2" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Untitled.swift,
+				TaskManager.swift,
 			);
 			target = D1BEB1492FB5DF600061A80D /* 0511 -2 */;
 		};
