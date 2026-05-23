@@ -1,63 +1,22 @@
-//
-//  PentionMainView.swift
-//  0511 -2
-//
-//  Created by 陳昱臻 on 2026/5/14.
-//
-
 import SwiftUI
 
 struct PentionMainView: View {
     @State private var selectedTab = 0
-    @State private var isMenuExpanded = true // 控制導航列縮放
-    
-    // 計算屬性：用來判斷當前底部導航列要亮起哪一個 icon
-    private var activeTabIndex: Int {
-        if selectedTab == -1 { return 4 }
-        if selectedTab == 5 { return 0 }
-        return selectedTab
-    }
+    @State private var isMenuExpanded = true
     
     var body: some View {
         ZStack(alignment: .bottom) {
-            // 1. 內容區域：使用 TabView 進行頁面切換
+            // 1. TabView 作為主要內容切換器
             TabView(selection: $selectedTab) {
-                // --- 假的最尾頁（讓首頁繼續往左滑時顯示） ---
-                PentionMessageView()
-                    .tag(-1)
-                
-                // --- 真實頁面區段 (0~4) ---
-                PentionHomeView()
-                    .tag(0)
-                PentionCalendarView()
-                    .tag(1)
-                PentionNoteView()
-                    .tag(2)
-                PentionTodoView()
-                    .tag(3)
-                PentionMessageView()
-                    .tag(4)
-                
-                // --- 假的最首頁（讓訊息繼續往右滑時顯示） ---
-                PentionHomeView()
-                    .tag(5)
+                // 將每個頁面個別包入 NavigationStack，確保內部的導航連結能正常運作
+                NavigationStack { PentionHomeView() }.tag(0)
+                NavigationStack { PentionCalendarView() }.tag(1)
+                NavigationStack { PentionNoteView() }.tag(2)
+                NavigationStack { PentionTodoView() }.tag(3)
+                NavigationStack { PentionMessageView() }.tag(4)
             }
-            .tabViewStyle(.page(indexDisplayMode: .never)) // 隱藏系統預設標籤列
-            .padding(.bottom, isMenuExpanded ? 80 : 0) // 依狀態動態調整留白
-            // 🌟 修正：使用 iOS 17 的新版 onChange 寫法
-            .onChange(of: selectedTab) { oldValue, newValue in
-                if newValue == -1 {
-                    // 滑到假訊息頁，延遲一點點時間後切回真訊息頁
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        selectedTab = 4
-                    }
-                } else if newValue == 5 {
-                    // 滑到假首頁，延遲一點點時間後切回真首頁
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                        selectedTab = 0
-                    }
-                }
-            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .padding(.bottom, 80) // 為底部自定義控制列預留空間
             
             // 2. 自定義的可伸縮控制列
             VStack(spacing: 0) {
@@ -93,7 +52,6 @@ struct PentionMainView: View {
         }
     }
     
-    // 自定義 Tab 按鈕樣式
     private func tabButton(index: Int, icon: String, title: String) -> some View {
         Button {
             selectedTab = index
@@ -103,8 +61,7 @@ struct PentionMainView: View {
                 Text(title).font(.caption2)
             }
             .frame(maxWidth: .infinity)
-            // 使用 activeTabIndex，讓假頁面過渡期間，對應的選單 icon 仍保持亮起狀態
-            .foregroundStyle(activeTabIndex == index ? .mint : .secondary)
+            .foregroundStyle(selectedTab == index ? .mint : .secondary)
         }
     }
 }

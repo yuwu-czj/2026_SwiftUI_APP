@@ -1,5 +1,5 @@
 // PentionMessageView.swift
-// 最新升級版 - 合併資源建立與上傳自動判斷 + 訊息編輯功能
+// 最新升級版 - 新增連結上傳、任務指派群組成員、任務與資源列表切換
 
 import SwiftUI
 import PhotosUI
@@ -26,7 +26,7 @@ struct PentionChatMessage: Identifiable {
     let sender: String
     let timestamp: Date
     let isCurrentUser: Bool
-    var isEdited: Bool = false // 新增：判斷是否編輯過
+    var isEdited: Bool = false
 }
 
 struct PentionTask: Identifiable {
@@ -94,14 +94,24 @@ enum GroupCategory: String, CaseIterable {
     case personal = "個人"
 }
 
+// 新增：用來切換聊天室下方的顯示模式
+enum ChatViewMode: String, CaseIterable {
+    case all = "全部"
+    case tasks = "任務"
+    case resources = "資源"
+}
+
 // MARK: - 主畫面
 struct PentionMessageView: View {
     @State private var selectedGroup: PentionChatGroup? = nil
     @State private var isCalendarExpanded: Bool = false
     @State private var selectedDate: Date = Date()
     @State private var inputText: String = ""
-    @State private var editingMessageId: UUID? = nil // 新增：正在編輯的訊息 ID
+    @State private var editingMessageId: UUID? = nil
     @State private var selectedCategory: GroupCategory = .all
+    
+    // 新增：視圖切換狀態
+    @State private var currentViewMode: ChatViewMode = .all
     
     @State private var tasks: [PentionTask] = []
     @State private var resourceSets: [ResourceSet] = []
@@ -111,7 +121,7 @@ struct PentionMessageView: View {
     @State private var selectedResourceSetForThread: ResourceSet? = nil
     
     @State private var showingTaskSheet = false
-    @State private var showingResourceEditor = false // 取代原本分開的兩個 Sheet
+    @State private var showingResourceEditor = false
     @State private var showingMembersSheet = false
     
     @State private var editingTask: PentionTask? = nil
@@ -177,10 +187,12 @@ struct PentionMessageView: View {
             .toolbar { toolbarContent }
         }
         .sheet(isPresented: $showingTaskSheet) {
-            CreateTaskSheet(tasks: $tasks, resourceSets: $resourceSets, editingTask: $editingTask)
+            // 將群組傳入以便選擇指派成員
+            if let group = selectedGroup {
+                CreateTaskSheet(group: group, tasks: $tasks, resourceSets: $resourceSets, editingTask: $editingTask)
+            }
         }
         .sheet(isPresented: $showingResourceEditor) {
-            // 合併後的資源編輯與上傳介面
             ResourceEditorSheet(resourceSets: $resourceSets, editingSet: $editingResourceSet)
         }
         .sheet(item: $selectedTaskForThread) { task in TaskThreadView(task: task, onUpdate: updateTask) }
@@ -281,28 +293,37 @@ struct PentionMessageView: View {
         ScrollView {
             LazyVStack(spacing: 20) {
                 dateHeader
-                ForEach(filteredMessages) { msg in
-                    ChatBubble(message: msg) { messageToEdit in
-                        // 觸發編輯模式
-                        inputText = messageToEdit.text
-                        editingMessageId = messageToEdit.id
+                
+                // 根據 currentViewMode 切換顯示內容
+                if currentViewMode == .all {
+                    ForEach(filteredMessages) { msg in
+                        ChatBubble(message: msg) { messageToEdit in
+                            inputText = messageToEdit.text
+                            editingMessageId = messageToEdit.id
+                        }
                     }
                 }
-                ForEach(filteredTasks) { task in
-                    TaskCard(task: task, resourceSets: $resourceSets, expandedResourceSetIds: $expandedResourceSetIds,
-                             onThreadTap: { selectedTaskForThread = task },
-                             onEditLink: {
-                                editingTask = task
-                                showingTaskSheet = true
-                             })
+                
+                if currentViewMode == .all || currentViewMode == .tasks {
+                    ForEach(filteredTasks) { task in
+                        TaskCard(task: task, resourceSets: $resourceSets, expandedResourceSetIds: $expandedResourceSetIds,
+                                 onThreadTap: { selectedTaskForThread = task },
+                                 onEditLink: {
+                                    editingTask = task
+                                    showingTaskSheet = true
+                                 })
+                    }
                 }
-                ForEach(filteredResourceSets) { set in
-                    ResourceSetCard(resourceSet: set,
-                                    onThreadTap: { selectedResourceSetForThread = set },
-                                    onUpload: {
-                                        editingResourceSet = set
-                                        showingResourceEditor = true
-                                    })
+                
+                if currentViewMode == .all || currentViewMode == .resources {
+                    ForEach(filteredResourceSets) { set in
+                        ResourceSetCard(resourceSet: set,
+                                        onThreadTap: { selectedResourceSetForThread = set },
+                                        onUpload: {
+                                            editingResourceSet = set
+                                            showingResourceEditor = true
+                                        })
+                    }
                 }
             }
             .padding(.horizontal)
@@ -346,7 +367,6 @@ struct PentionMessageView: View {
                     }
                 }
                 .padding()
-                .background(Color(.systemBackground))
             }
             
             if isCalendarExpanded {
@@ -354,19 +374,28 @@ struct PentionMessageView: View {
                 DatePicker("選擇日期", selection: $selectedDate, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .padding()
-                    .background(Color(.systemBackground))
                     .onChange(of: selectedDate) { _, _ in
                         withAnimation { isCalendarExpanded = false }
                     }
             }
             
+            // 新增：任務與資源的切換選單
+            Picker("顯示模式", selection: $currentViewMode) {
+                ForEach(ChatViewMode.allCases, id: \.self) { mode in
+                    Text(mode.rawValue).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.bottom, 8)
+            
             Rectangle().fill(Color(.systemGray5)).frame(height: 1)
         }
+        .background(Color(.systemBackground))
     }
     
     private var messageInputBar: some View {
         HStack(spacing: 12) {
-            // 如果不在編輯模式，顯示 + 按鈕
             if editingMessageId == nil {
                 Menu {
                     Button {
@@ -382,7 +411,6 @@ struct PentionMessageView: View {
                     Image(systemName: "plus.circle.fill").font(.title2).foregroundStyle(.blue)
                 }
             } else {
-                // 編輯模式時，顯示取消按鈕
                 Button {
                     withAnimation {
                         editingMessageId = nil
@@ -400,7 +428,6 @@ struct PentionMessageView: View {
             Button {
                 if !inputText.isEmpty {
                     if let editId = editingMessageId {
-                        // 處理編輯訊息
                         if let index = messages.firstIndex(where: { $0.id == editId }) {
                             messages[index].text = inputText
                             messages[index].isEdited = true
@@ -410,7 +437,6 @@ struct PentionMessageView: View {
                             inputText = ""
                         }
                     } else {
-                        // 處理新增訊息
                         let newMsg = PentionChatMessage(text: inputText, sender: "我", timestamp: Date(), isCurrentUser: true)
                         withAnimation { messages.append(newMsg); inputText = "" }
                     }
@@ -442,7 +468,7 @@ struct PentionMessageView: View {
 // MARK: - 子元件與 Sheet
 struct ChatBubble: View {
     let message: PentionChatMessage
-    var onEdit: ((PentionChatMessage) -> Void)? = nil // 編輯回調
+    var onEdit: ((PentionChatMessage) -> Void)? = nil
     
     var body: some View {
         HStack {
@@ -457,7 +483,6 @@ struct ChatBubble: View {
                     .background(message.isCurrentUser ? Color.blue : Color(.secondarySystemBackground))
                     .foregroundStyle(message.isCurrentUser ? .white : .primary)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
-                    // 加入 Context Menu 提供編輯選項
                     .contextMenu {
                         if message.isCurrentUser {
                             Button {
@@ -481,20 +506,22 @@ struct ChatBubble: View {
     }
 }
 
-// MARK: - 合併後的資源編輯器 (ResourceEditorSheet)
+// MARK: - 資源編輯器 (ResourceEditorSheet)
 struct ResourceEditorSheet: View {
     @Binding var resourceSets: [ResourceSet]
-    @Binding var editingSet: ResourceSet? // 若傳入，表示是在現有資源集上傳
+    @Binding var editingSet: ResourceSet?
     
     @Environment(\.dismiss) var dismiss
     
     @State private var title = ""
     @State private var pendingResources: [ResourceItem] = []
     
-    // 照片/影片選擇器狀態
     @State private var selectedPhotos: [PhotosPickerItem] = []
-    // 檔案總管狀態
     @State private var showingFileImporter = false
+    
+    // 新增：連結輸入的狀態
+    @State private var showingLinkAlert = false
+    @State private var linkInput = ""
     
     var body: some View {
         NavigationStack {
@@ -504,7 +531,6 @@ struct ResourceEditorSheet: View {
                 }
                 
                 Section("新增內容") {
-                    // 自動判斷：相簿選的就是 照片/影片
                     PhotosPicker(selection: $selectedPhotos, matching: .any(of: [.images, .videos])) {
                         HStack {
                             Image(systemName: "photo.on.rectangle.angled")
@@ -513,7 +539,6 @@ struct ResourceEditorSheet: View {
                         .foregroundStyle(.blue)
                     }
                     
-                    // 自動判斷：檔案總管選的就是 檔案
                     Button {
                         showingFileImporter = true
                     } label: {
@@ -523,18 +548,27 @@ struct ResourceEditorSheet: View {
                         }
                         .foregroundStyle(.orange)
                     }
+                    
+                    // 新增：上傳連結按鈕
+                    Button {
+                        showingLinkAlert = true
+                    } label: {
+                        HStack {
+                            Image(systemName: "link")
+                            Text("新增網址連結")
+                        }
+                        .foregroundStyle(.green)
+                    }
                 }
                 
                 if !pendingResources.isEmpty || (editingSet != nil && !editingSet!.resources.isEmpty) {
                     Section("目前包含的資源") {
-                        // 顯示已存在的資源 (如果是編輯模式)
                         if let existing = editingSet {
                             ForEach(existing.resources) { item in
                                 Label(item.name, systemImage: item.type.icon)
                                     .foregroundStyle(.secondary)
                             }
                         }
-                        // 顯示剛選好準備上傳的資源
                         ForEach(pendingResources) { item in
                             Label(item.name, systemImage: item.type.icon)
                                 .foregroundStyle(item.type.color)
@@ -555,11 +589,9 @@ struct ResourceEditorSheet: View {
                     title = set.title
                 }
             }
-            // 處理選擇照片/影片
             .onChange(of: selectedPhotos) { _, newItems in
                 Task { @MainActor in
                     for item in newItems {
-                        // 簡單判斷：PhotosPicker 抓下來預設歸類於 photo (或透過 UTType 判斷 video)
                         let isVideo = item.supportedContentTypes.contains(.movie) || item.supportedContentTypes.contains(.video)
                         let type: ResourceType = isVideo ? .video : .photo
                         let name = "媒體檔案 (\(type.rawValue))"
@@ -567,10 +599,9 @@ struct ResourceEditorSheet: View {
                         let resource = ResourceItem(type: type, name: name, url: nil, uploadDate: Date(), photoItem: item)
                         pendingResources.append(resource)
                     }
-                    selectedPhotos.removeAll() // 清空以便下次繼續選
+                    selectedPhotos.removeAll()
                 }
             }
-            // 處理選擇手機檔案
             .fileImporter(isPresented: $showingFileImporter, allowedContentTypes: [.data], allowsMultipleSelection: true) { result in
                 switch result {
                 case .success(let urls):
@@ -585,16 +616,28 @@ struct ResourceEditorSheet: View {
                     print("選擇檔案失敗: \(error.localizedDescription)")
                 }
             }
+            // 新增：連結輸入的 Alert
+            .alert("新增網址連結", isPresented: $showingLinkAlert) {
+                TextField("輸入網址 (例如: https://...)", text: $linkInput)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                Button("取消", role: .cancel) { linkInput = "" }
+                Button("確定") {
+                    if !linkInput.trimmingCharacters(in: .whitespaces).isEmpty {
+                        let resource = ResourceItem(type: .link, name: linkInput, url: linkInput, uploadDate: Date())
+                        pendingResources.append(resource)
+                        linkInput = ""
+                    }
+                }
+            }
         }
     }
     
     private func saveAndUpload() {
         if let editing = editingSet, let index = resourceSets.firstIndex(where: { $0.id == editing.id }) {
-            // 更新現有資源集
             resourceSets[index].title = title
             resourceSets[index].resources.append(contentsOf: pendingResources)
         } else {
-            // 建立全新資源集
             let newSet = ResourceSet(title: title, resources: pendingResources)
             resourceSets.append(newSet)
         }
@@ -602,8 +645,7 @@ struct ResourceEditorSheet: View {
     }
 }
 
-
-// MARK: - Task & Resource Cards (保持大部分原樣)
+// MARK: - Task & Resource Cards
 struct TaskCard: View {
     let task: PentionTask
     @Binding var resourceSets: [ResourceSet]
@@ -679,6 +721,7 @@ struct ResourceSetView: View {
                 HStack {
                     Image(systemName: item.type.icon).foregroundStyle(item.type.color)
                     Text(item.name)
+                        .lineLimit(1)
                     Spacer()
                 }
                 .padding(8)
@@ -726,6 +769,9 @@ struct MembersListView: View {
 }
 
 struct CreateTaskSheet: View {
+    // 新增：需要群組資料才能選人
+    let group: PentionChatGroup
+    
     @Binding var tasks: [PentionTask]
     @Binding var resourceSets: [ResourceSet]
     @Binding var editingTask: PentionTask?
@@ -743,7 +789,15 @@ struct CreateTaskSheet: View {
                 Section("任務主題與資訊") {
                     TextField("輸入任務標題（必填）", text: $title)
                     TextField("任務描述", text: $description)
-                    TextField("指派給", text: $assignee)
+                    
+                    // 新增：從直接輸入改成 Picker，選項包含「全體」與「群組內的所有成員」
+                    Picker("指派給", selection: $assignee) {
+                        Text("全體").tag("全體")
+                        ForEach(group.members) { member in
+                            Text(member.name).tag(member.name)
+                        }
+                    }
+                    
                     DatePicker("截止日期", selection: $deadline, displayedComponents: [.date, .hourAndMinute])
                 }
                 Section("連結資源集") {
